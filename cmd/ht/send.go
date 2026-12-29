@@ -69,7 +69,7 @@ func cmdSend(args []string) error {
 	} else {
 		b, err := keys.ParseAll(inputs)
 		if err != nil {
-			return err
+			return fmt.Errorf("%w (use <lt> for a literal '<' or --raw to send text verbatim)", err)
 		}
 		data = b
 	}
